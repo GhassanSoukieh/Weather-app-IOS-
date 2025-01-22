@@ -9,15 +9,33 @@ import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        
+        ZStack{
+            CustomBackground()
+            
+            
+            //Here goes the content of the page vertically:
+            
+            VStack {
+                Text ("Weather")
+                    .font(Font.custom("chalkboard SE", size: 40))
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            .padding()
+            
+            // End of the verticall content.
+            
+            
+            
+            
+            
+            
+            
         }
-        .padding()
     }
 }
+
+
 
 #Preview {
     ContentView()
