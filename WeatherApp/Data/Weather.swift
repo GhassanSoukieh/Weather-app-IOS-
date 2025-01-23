@@ -8,7 +8,17 @@
 import Foundation
 
 
-struct Weather: Codable {
+struct Weather: Decodable {
     let timezone : String
+    let hourly: hourly
     
+    
+    struct hourly: Decodable {
+        let time: [String]
+        let temperature2M: [Double]
+    }
 }
+
+
+
+

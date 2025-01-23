@@ -11,7 +11,6 @@ import SwiftUI
 
 
 @ViewBuilder
-
 //Custom your background.
 func CustomBackground() -> some View {
     Color.green
