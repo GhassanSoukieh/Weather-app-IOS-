@@ -11,8 +11,10 @@ import SwiftUI
 
 
 @ViewBuilder
-//Custom your background.
+// Custom background with gradient color
 func CustomBackground() -> some View {
-    Color.green
-        .edgesIgnoringSafeArea(.all) // Extend background to cover the entire screen
+  LinearGradient(gradient: Gradient(colors: [.blue, .green]), // Change colors as desired
+                 startPoint: .topLeading,
+                 endPoint: .bottomTrailing)
+    .edgesIgnoringSafeArea(.all) // Extend background to cover the entire screen
 }

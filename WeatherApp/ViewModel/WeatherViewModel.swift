@@ -9,7 +9,9 @@ import Foundation
 
 @Observable
 class WeatherViewModel {
-    private let urlString = "https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&hourly=temperature_2m&timezone=auto"
+    private var urlString = "https://api.open-meteo.com/v1/forecast?latitude=59.3294&longitude=18.0687&current=temperature_2m,is_day&hourly=temperature_2m&daily=temperature_2m_max,temperature_2m_min&timezone=auto"
+    
+    
     
     private(set) var WeatherDate: Weather?
     private(set) var dataIsLoaded: Bool = false
