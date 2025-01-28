@@ -12,6 +12,7 @@ import SwiftUI
 struct SevenDayForecastView: View {
     
     @State private var model = WeatherViewModel()
+    @State private var locationService = LocationManager()
     
     
     
@@ -69,7 +70,10 @@ struct SevenDayForecastView: View {
             }
         }
         .task {
-            await model.fetchWeather()
+            if let location = locationService.location {
+                print("Location my friend is \(location)")
+                await model.fetchWeather(location: location)
+            }
         }
         
     }
