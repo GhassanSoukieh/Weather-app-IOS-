@@ -113,17 +113,16 @@ class WeatherViewModel {
     // This code is takne from Chat gpt:
     
     func formatDate(_ dateString: String) -> String {
-        let inputFormatter = DateFormatter()
-        inputFormatter.dateFormat = "yyyy-MM-dd'T'HH:mm" // Match API format
-        inputFormatter.locale = Locale(identifier: "en_US_POSIX") // Ensure correct parsing
-        
-        if let date = inputFormatter.date(from: dateString) {
-            let outputFormatter = DateFormatter()
-            outputFormatter.dateFormat = "MMMM d, yyyy 'at' h:mm a" // Desired format
-            return outputFormatter.string(from: date)
+        let dateFormatter = DateFormatter()
+        dateFormatter.dateFormat = "yyyy-mm-dd" // Adjust to match your input format
+
+        if let date = dateFormatter.date(from: dateString) {
+            dateFormatter.dateFormat = "MMM d" // Converts to "5 Jun"
+            dateFormatter.locale = Locale(identifier: "en_US") // Ensures English month names
+            return dateFormatter.string(from: date)
+        } else {
+            return dateString // Fallback if conversion fails
         }
-        
-        return "Invalid Date" // Handle parsing errors
     }
     
 }

@@ -42,7 +42,6 @@ struct ContentView: View {
                             Image (systemName: icon)
                                 .font(.system(size: 200)) // Set the size (adjust as needed)
                                 .foregroundColor(.white)
-                                .padding(.bottom, 20)
                                 .scaleEffect(scale)
                                 .onAppear {
                                     withAnimation(.easeInOut(duration: 1).repeatForever(autoreverses: true)) {
@@ -56,7 +55,7 @@ struct ContentView: View {
                             Text("\(WeatherStatus)")
                                 .foregroundColor(.white)
                                 .font(Font.custom("ArialHB", size: 30))
-                                .padding(.bottom , 20)
+                                .padding(.bottom , 30)
                             
                         }
                         
@@ -103,6 +102,8 @@ struct ContentView: View {
                             .shadow(radius: 5)
                         
                     }
+                    
+                    
                     
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)

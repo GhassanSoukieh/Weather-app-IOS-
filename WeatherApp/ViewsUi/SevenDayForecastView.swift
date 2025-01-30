@@ -23,10 +23,10 @@ struct SevenDayForecastView: View {
             
             ScrollView{
                 VStack(spacing: 5) {
-                    Text("7-Day Weather Forecast")
+                    Text("7-Day Forecast")
                         .padding(.top, 20)
                         .padding(.bottom, 20)
-                        .font(Font.custom("Charter-Black", size: 30 ))
+                        .font(Font.custom("ArialHB", size: 30 ))
                         .foregroundColor(Color.white)
                     
                     
@@ -36,11 +36,13 @@ struct SevenDayForecastView: View {
                                 VStack(alignment: .leading) {
                                     // Display the date
                                     if let date = model.WeatherDate?.daily.time[index] {
-                                        Text("\(date)")
+                                        let DateFormat = model.formatDate(date)
+                                        
+                                        Text("\(DateFormat)")
                                             .font(.title2)
                                             .fontWeight(.semibold)
                                             .foregroundColor(.white)
-                                            
+                                        
                                     }
                                     
                                     // Max Temp
@@ -63,19 +65,23 @@ struct SevenDayForecastView: View {
                                 .background(
                                     RoundedRectangle(cornerRadius: 10)
                                         .fill(Color.white.opacity(0.2))
+                                        
                                 )
                             }
+                            .frame(maxWidth: .infinity)
                         }
                     }
                 }
             }
+            
         }
+        
         .task {
             if let location = locationService.location {
-                print("Location my friend is \(location)")
                 await model.fetchWeather(location: location)
             }
         }
+        
         
     }
 }
