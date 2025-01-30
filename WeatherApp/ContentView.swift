@@ -37,7 +37,7 @@ struct ContentView: View {
                         }
                         
                         if let WeatherCode = model.WeatherDate?.current.weatherCode {
-                            let WeatherImage = model.WeatherCodeToImage(code: WeatherCode)
+                            let WeatherImage = model.CodeToString(code: WeatherCode)
                             let icon = model.getWeatherIcon(Image: WeatherImage)
                             Image (systemName: icon)
                                 .font(.system(size: 200)) // Set the size (adjust as needed)
@@ -51,7 +51,7 @@ struct ContentView: View {
                         }
                         
                         if let WeatherCode = model.WeatherDate?.current.weatherCode {
-                            let WeatherStatus = model.WeatherCodeToImage(code:WeatherCode)
+                            let WeatherStatus = model.CodeToString(code:WeatherCode)
                             Text("\(WeatherStatus)")
                                 .foregroundColor(.white)
                                 .font(Font.custom("ArialHB", size: 30))

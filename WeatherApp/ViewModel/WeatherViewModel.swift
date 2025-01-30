@@ -66,7 +66,7 @@ class WeatherViewModel {
         }
     }
     
-    func WeatherCodeToImage(code: Int) -> String {
+    func CodeToString(code: Int) -> String {
         switch code {
         case 0: return "Clear Day" // Example: Clear sky
         case 1, 2, 3: return "Cloudy" // Example: Partly cloudy, mainly clear, overcast
