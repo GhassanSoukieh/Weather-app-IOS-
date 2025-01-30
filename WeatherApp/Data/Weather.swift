@@ -23,6 +23,7 @@ struct Weather: Decodable {
     struct current : Decodable {
         let time : String
         let temperature2M : Float
+        let weatherCode: Int
     }
     
     

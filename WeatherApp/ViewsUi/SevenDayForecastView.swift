@@ -40,6 +40,7 @@ struct SevenDayForecastView: View {
                                             .font(.title2)
                                             .fontWeight(.semibold)
                                             .foregroundColor(.white)
+                                            
                                     }
                                     
                                     // Max Temp

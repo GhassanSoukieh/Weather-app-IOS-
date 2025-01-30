@@ -11,6 +11,7 @@ struct ContentView: View {
     @State private var model = WeatherViewModel()
     @State private var Temp : Float = 0.0
     @State private var locationService = LocationManager()
+    @State private var scale: CGFloat = 1.0
     
     
     
@@ -34,43 +35,82 @@ struct ContentView: View {
                                 .foregroundColor(.white)
                             
                         }
-                        if let Time = model.WeatherDate?.current.time {
-                            Text("\(Time)")
+                        
+                        if let WeatherCode = model.WeatherDate?.current.weatherCode {
+                            let WeatherImage = model.WeatherCodeToImage(code: WeatherCode)
+                            let icon = model.getWeatherIcon(Image: WeatherImage)
+                            Image (systemName: icon)
+                                .font(.system(size: 200)) // Set the size (adjust as needed)
+                                .foregroundColor(.white)
+                                .padding(.bottom, 20)
+                                .scaleEffect(scale)
+                                .onAppear {
+                                    withAnimation(.easeInOut(duration: 1).repeatForever(autoreverses: true)) {
+                                        scale = 0.9 // Scale up and down
+                                    }
+                                }
+                        }
+                        
+                        if let WeatherCode = model.WeatherDate?.current.weatherCode {
+                            let WeatherStatus = model.WeatherCodeToImage(code:WeatherCode)
+                            Text("\(WeatherStatus)")
+                                .foregroundColor(.white)
+                                .font(Font.custom("ArialHB", size: 30))
+                                .padding(.bottom , 20)
                             
                         }
+                        
+                        
+                        
+                        
+                        //                        if let Time = model.WeatherDate?.current.time {
+                        //                            let CleanTime = model.formatDate(Time)
+                        //                            Text("\(CleanTime)")
+                        //                                .foregroundColor(.white)
+                        //
+                        //                        }
                         
                         HStack{
                             
                             if let TimeZone = model.WeatherDate?.timezone {
-                                Text("\(TimeZone)")
+                                let city = model.betterFormat(Location: TimeZone)
+                                
+                                
+                                Text("\(city)")
                                     .font(Font.custom("ArialHB", size: 20))
+                                    .foregroundColor(.white)
                             }
                             
                             NavigationLink(destination: ChangeLocationUi()) {
                                 Image (systemName: "gearshape.fill")
-                                    .foregroundColor(Color.black)
+                                    .foregroundColor(Color.white)
                             }
                         }
-                        .padding(.bottom, 350)
+                        .padding(.bottom, 300)
                         
                     } else {
                         Text("Loading...")
                     }
+                    
                     NavigationLink(destination: SevenDayForecastView()) {
-                        Text("View 7-Day Forecast")
-                            .font(Font.custom("chalkboard SE", size: 20))
+                        Text("7-Day Forecast")
+                            .font(Font.custom("ArialHB", size: 20))
                             .padding()
-                            .frame(maxWidth: .infinity)
+                            .frame(maxWidth: 300)
                             .foregroundColor(.white)
-                            .background(Color.blue)
-                            .cornerRadius(10)
+                            .background(Color.blue.opacity(0.5))
+                            .cornerRadius(50)
                             .shadow(radius: 5)
+                        
                     }
+                    
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
                 .padding()
+                .padding(.top, 30)
             } // end of Z
             // End of the verticall content.
+            
         }
         
         
