@@ -9,7 +9,7 @@ import Foundation
 import CoreLocation
 
 @Observable
-class WeatherViewModel {
+class WeatherViewModel : ObservableObject {
     
     private(set) var WeatherDate: Weather?
     private(set) var dataIsLoaded: Bool = false
@@ -115,7 +115,7 @@ class WeatherViewModel {
     func formatDate(_ dateString: String) -> String {
         let dateFormatter = DateFormatter()
         dateFormatter.dateFormat = "yyyy-mm-dd" // Adjust to match your input format
-
+        
         if let date = dateFormatter.date(from: dateString) {
             dateFormatter.dateFormat = "MMM d" // Converts to "5 Jun"
             dateFormatter.locale = Locale(identifier: "en_US") // Ensures English month names

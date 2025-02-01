@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct ContentView: View {
-    @State private var model = WeatherViewModel()
+    @ObservedObject var model = WeatherViewModel()
     @State private var Temp : Float = 0.0
     @State private var locationService = LocationManager()
     @State private var scale: CGFloat = 1.0
@@ -58,17 +58,6 @@ struct ContentView: View {
                                 .padding(.bottom , 30)
                             
                         }
-                        
-                        
-                        
-                        
-                        //                        if let Time = model.WeatherDate?.current.time {
-                        //                            let CleanTime = model.formatDate(Time)
-                        //                            Text("\(CleanTime)")
-                        //                                .foregroundColor(.white)
-                        //
-                        //                        }
-                        
                         HStack{
                             
                             if let TimeZone = model.WeatherDate?.timezone {
@@ -91,7 +80,7 @@ struct ContentView: View {
                         Text("Loading...")
                     }
                     
-                    NavigationLink(destination: SevenDayForecastView()) {
+                    NavigationLink(destination: SevenDayForecastView(model: model)) {
                         Text("7-Day Forecast")
                             .font(Font.custom("ArialHB", size: 20))
                             .padding()

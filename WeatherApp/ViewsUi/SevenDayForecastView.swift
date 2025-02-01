@@ -9,14 +9,13 @@ import Foundation
 import SwiftUI
 
 
+
 struct SevenDayForecastView: View {
-    
-    @State private var model = WeatherViewModel()
-    @State private var locationService = LocationManager()
-    
+    @ObservedObject var model: WeatherViewModel
     
     
     var body: some View {
+        
         
         ZStack{
             CustomBackground()
@@ -65,7 +64,7 @@ struct SevenDayForecastView: View {
                                 .background(
                                     RoundedRectangle(cornerRadius: 10)
                                         .fill(Color.white.opacity(0.2))
-                                        
+                                    
                                 )
                             }
                             .frame(maxWidth: .infinity)
@@ -75,19 +74,11 @@ struct SevenDayForecastView: View {
             }
             
         }
-        
-        .task {
-            if let location = locationService.location {
-                await model.fetchWeather(location: location)
-            }
-        }
-        
-        
     }
 }
 
 #Preview {
-    SevenDayForecastView()
+    SevenDayForecastView(model: WeatherViewModel())
 }
 
 
