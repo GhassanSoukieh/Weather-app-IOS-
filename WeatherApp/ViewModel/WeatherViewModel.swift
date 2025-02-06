@@ -9,7 +9,7 @@ import Foundation
 import CoreLocation
 
 @Observable
-class WeatherViewModel : ObservableObject {
+class WeatherViewModel {
     
     private(set) var WeatherDate: Weather?
     private(set) var dataIsLoaded: Bool = false
@@ -43,7 +43,7 @@ class WeatherViewModel : ObservableObject {
         
         //After we have a vaild URL we try to get the data from it:
         if let data = try? await URLSession.shared.data(from: UrlObject) {
-            print(String(data: data.0, encoding: .utf8))
+            print(String(data: data.0, encoding: .utf8) as Any)
             // Print the data after successfully fetching it.
             
             //We create an instance of decoder to handle the json data

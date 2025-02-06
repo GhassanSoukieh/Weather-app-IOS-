@@ -11,7 +11,7 @@ import SwiftUI
 
 
 struct SevenDayForecastView: View {
-    @ObservedObject var model: WeatherViewModel
+    @State var model: WeatherViewModel
     
     
     var body: some View {

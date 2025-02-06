@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct ContentView: View {
-    @ObservedObject var model = WeatherViewModel()
+    @State private var model = WeatherViewModel()
     @State private var Temp : Float = 0.0
     @State private var locationService = LocationManager()
     @State private var scale: CGFloat = 1.0
@@ -43,6 +43,7 @@ struct ContentView: View {
                                 .font(.system(size: 200)) // Set the size (adjust as needed)
                                 .foregroundColor(.white)
                                 .scaleEffect(scale)
+                                .frame(height: 200)
                                 .onAppear {
                                     withAnimation(.easeInOut(duration: 1).repeatForever(autoreverses: true)) {
                                         scale = 0.9 // Scale up and down
@@ -74,23 +75,22 @@ struct ContentView: View {
                                     .foregroundColor(Color.white)
                             }
                         }
-                        .padding(.bottom, 300)
+                        .padding(.bottom, 200)
                         
                     } else {
                         Text("Loading...")
                     }
-                    
-                    NavigationLink(destination: SevenDayForecastView(model: model)) {
-                        Text("7-Day Forecast")
-                            .font(Font.custom("ArialHB", size: 20))
-                            .padding()
-                            .frame(maxWidth: 300)
-                            .foregroundColor(.white)
-                            .background(Color.blue.opacity(0.5))
-                            .cornerRadius(50)
-                            .shadow(radius: 5)
-                        
-                    }
+                        NavigationLink(destination: SevenDayForecastView(model: model)) {
+                            Text("7-Day Forecast")
+                                .font(Font.custom("ArialHB", size: 20))
+                                .padding()
+                                .frame(maxWidth: 300)
+                                .foregroundColor(.white)
+                                .background(Color.blue.opacity(0.5))
+                                .cornerRadius(50)
+                                .shadow(radius: 5)
+                        }
+                    Spacer()
                     
                     
                     
